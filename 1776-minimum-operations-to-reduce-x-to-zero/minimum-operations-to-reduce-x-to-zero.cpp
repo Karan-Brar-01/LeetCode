@@ -1,20 +1,24 @@
 class Solution {
 public:
-    int minOperations(vector<int>& A, int x) {
-        int k = reduce(A.begin(), A.end()) - x, n = A.size();
-        if (k < 0) return -1;
-        if (k == 0) return n;
-
-        int best = -1, i = 0, sum = 0;
-        for (int j = 0; j < n; j++) {
-            sum += A[j];
-            while (sum > k)
-                sum -= A[i++];
-
-            if (sum == k)
-                best = max(best, j - i + 1);
+    int minOperations(vector<int>& nums, int x) {
+        long long total = accumulate(nums.begin(),nums.end(),0);
+        long long required = total - x;
+        int max_len = -1;
+        long long curr_sum=0;
+        int start =0;
+        for(int i=0;i<nums.size();i++){
+            curr_sum += nums[i];
+            while(start <=i && curr_sum>required){
+                curr_sum -= nums[start];
+                start++;
+            }
+            if(curr_sum == required){
+                max_len = max(max_len,i-start+1);
+            }
         }
+        if(max_len == -1) return -1;
+        return nums.size()-max_len;
 
-        return best + 1 ? n - best : -1;
+        
     }
 };
